@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هندسه‌یاب | جشنواره خوارزمی - ریاضی هشتم</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0c29;
+    --bg2: #302b63;
+    --bg3: #24243e;
+    --accent: #00f2fe;
+    --accent2: #4facfe;
+    --purple: #a06bff;
+    --green: #2ecc71;
+    --red: #ff6b6b;
+    --glass: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 50%, var(--bg3) 100%);
+    min-height: 100vh;
+    color: #fff;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position: fixed; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 80% 20%, var(--accent), transparent),
+      radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90% 60%, var(--purple), transparent);
+    background-size: 200% 200%;
+    opacity: 0.4;
+    animation: twinkle 8s infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes twinkle { from { opacity:0.2; } to { opacity:0.6; } }
+
+  .container { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+
+  header { text-align: center; padding: 30px 10px; }
+  header h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, var(--accent), var(--purple), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% auto;
+    animation: shine 3s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+  header p { color: rgba(255,255,255,0.6); margin-top: 8px; font-size: 0.95rem; }
+
+  .tabs {
+    display: flex;
+    gap: 10px;
+    background: var(--glass);
+    padding: 8px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    margin-bottom: 25px;
+  }
+  .tab {
+    flex: 1;
+    padding: 14px 8px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .tab.active {
+    background: linear-gradient(135deg, var(--accent2), var(--purple));
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(79,172,254,0.35);
+  }
+
+  .panel { display: none; animation: fadeIn 0.4s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(12px);
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h2 .num {
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--accent2), var(--purple));
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+  .formula {
+    background: rgba(0,0,0,0.3);
+    border-right: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    margin: 12px 0;
+    direction: ltr;
+    text-align: right;
+  }
+  .desc { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.8; margin-bottom: 15px; }
+
+  .input-group { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
+  .input-group input {
+    flex: 1;
+    min-width: 150px;
+    padding: 14px 18px;
+    background: rgba(0,0,0,0.3);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border 0.3s;
+  }
+  .input-group input:focus { outline: none; border-color: var(--accent); }
+  .input-group input::placeholder { color: rgba(255,255,255,0.35); }
+
+  .btn {
+    padding: 14px 26px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent2), var(--purple));
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(160,107,255,0.4); }
+  .btn:active { transform: translateY(0); }
+
+  .result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    display: none;
+    animation: fadeIn 0.4s;
+  }
+  .result.show { display: block; }
+  .result .big {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 8px 0;
+  }
+  .result .label { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+  .result .error { color: var(--red); }
+  .result .success { color: var(--green); }
+  .result .steps {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border);
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    direction: ltr;
+    text-align: left;
+    line-height: 2;
+  }
+
+  .shape-svg { display: flex; justify-content: center; margin: 15px 0; }
+  .shape-svg svg { filter: drop-shadow(0 0 15px rgba(0,242,254,0.5)); }
+
+  footer { text-align:center; color: rgba(255,255,255,0.35); font-size: 0.8rem; padding: 25px 0; }
+
+  .author-card {
+    margin-top: 10px;
+    padding: 22px 18px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+  }
+  .author-card .author-title {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .author-card .author-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+  }
+  .author-card .author-meta {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+  }
+  .author-card .author-meta span { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>هندسه‌یاب</h1>
+    <p>ابزار تعاملی محاسبات چندضلعی منتظم — جشنواره خوارزمی | ریاضی هشتم</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="tab1" role="tab" aria-selected="true">🔺 تعداد اضلاع</button>
+    <button class="tab" data-tab="tab2" role="tab" aria-selected="false">🧩 کاشی‌کاری</button>
+    <button class="tab" data-tab="tab3" role="tab" aria-selected="false">📐 اطلاعات شکل</button>
+  </div>
+
+  <!-- بخش ۱: از زاویه، تعداد اضلاع -->
+  <div class="panel active" id="tab1" role="tabpanel">
+    <div class="card">
+      <h2><span class="num">۱</span> محاسبه تعداد اضلاع از روی زاویه</h2>
+      <p class="desc">زاویه داخلی یک چندضلعی منتظم را وارد کن تا تعداد ضلع‌های آن را پیدا کنیم.</p>
+      <div class="formula">(n − 2) × 180 ÷ n = زاویه</div>
+      <div class="input-group">
+        <input type="number" id="angle1" placeholder="زاویه داخلی (درجه) مثلاً 108" step="any" aria-label="زاویه داخلی بخش یک">
+        <button class="btn" onclick="calcSides()">محاسبه</button>
+      </div>
+      <div class="result" id="res1" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- بخش ۲: با تعداد اضلاع، کاشی‌کاری -->
+  <div class="panel" id="tab2" role="tabpanel">
+    <div class="card">
+      <h2><span class="num">۲</span> بررسی امکان کاشی‌کاری</h2>
+      <p class="desc">تعداد اضلاع چندضلعی منتظم را وارد کن تا ببینیم آیا می‌توان با آن صفحه را کاشی‌کاری کرد.</p>
+      <div class="formula">زاویه = (n−2)×180÷n  →  360 ÷ زاویه = عدد صحیح؟</div>
+      <div class="input-group">
+        <input type="number" id="sides2" placeholder="تعداد اضلاع (مثلاً ۶)" step="1" min="3" aria-label="تعداد اضلاع بخش دو">
+        <button class="btn" onclick="calcTiling()">بررسی</button>
+      </div>
+      <div class="result" id="res2" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- بخش ۳: با تعداد اضلاع، اطلاعات کامل -->
+  <div class="panel" id="tab3" role="tabpanel">
+    <div class="card">
+      <h2><span class="num">۳</span> اطلاعات کامل شکل</h2>
+      <p class="desc">تعداد اضلاع را وارد کن تا زاویه داخلی، مجموع زوایای داخلی و زاویه خارجی را ببینی.</p>
+      <div class="formula">زاویه داخلی = (n − 2) × 180 ÷ n</div>
+      <div class="input-group">
+        <input type="number" id="sides3" placeholder="تعداد اضلاع (مثلاً ۵)" step="1" min="3" aria-label="تعداد اضلاع بخش سه">
+        <button class="btn" onclick="calcInfo()">نمایش اطلاعات</button>
+      </div>
+      <div class="result" id="res3" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="author-card">
+    <div class="author-title">— ساخته‌شده توسط —</div>
+    <div class="author-name">حسین سرابی</div>
+    <div class="author-meta">
+      <span>🎓 کلاس 803</span>
+      <span>🏫 مدرسه شهید رجایی</span>
+    </div>
+  </div>
+
+  <footer>ساخته‌شده برای جشنواره خوارزمی — محور ریاضی، پایه هشتم</footer>
+</div>
+
+<script>
+  // تب‌ها
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // پیدا کردن n از زاویه: angle = (n-2)*180/n  →  n = 360 / (180 - angle)
+  function sidesFromAngle(angle) {
+    if (!isFinite(angle) || angle <= 0 || angle >= 180) return null;
+    const n = 360 / (180 - angle);
+    return Math.abs(n - Math.round(n)) < 1e-6 ? Math.round(n) : null;
+  }
+
+  // محاسبه زاویه داخلی از تعداد اضلاع
+  function angleFromSides(n) {
+    return (n - 2) * 180 / n;
+  }
+
+  // رسم شکل چندضلعی با SVG
+  function drawPolygon(n, size = 120) {
+    const cx = size, cy = size, r = size * 0.85;
+    if (n > 20) {
+      return `<svg width="${size*2}" height="${size*2}" viewBox="0 0 ${size*2} ${size*2}">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(0,242,254,0.12)" stroke="url(#g)" stroke-width="3"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#00f2fe"/><stop offset="100%" stop-color="#a06bff"/>
+        </linearGradient></defs>
+      </svg>`;
+    }
+    let points = [];
+    for (let i = 0; i < n; i++) {
+      const a = (2 * Math.PI * i / n) - Math.PI / 2;
+      points.push(`${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`);
+    }
+    return `<svg width="${size*2}" height="${size*2}" viewBox="0 0 ${size*2} ${size*2}">
+      <polygon points="${points.join(' ')}"
+        fill="rgba(0,242,254,0.12)" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00f2fe"/><stop offset="100%" stop-color="#a06bff"/>
+      </linearGradient></defs>
+    </svg>`;
+  }
+
+  function calcSides() {
+    const angle = parseFloat(document.getElementById('angle1').value);
+    const box = document.getElementById('res1');
+    box.classList.add('show');
+    if (isNaN(angle) || angle <= 0 || angle >= 180) {
+      box.innerHTML = '<span class="error">❌ یک زاویه معتبر بین ۰ و ۱۸۰ وارد کن.</span>';
+      return;
+    }
+    const n = sidesFromAngle(angle);
+    if (n === null) {
+      box.innerHTML = `<div class="error">❌ زاویه ${angle}° مربوط به هیچ چندضلعی منتظمی نیست.</div>
+        <div class="steps">n = 360 ÷ (180 − ${angle}) = ${(360/(180-angle)).toFixed(3)} (غیر صحیح)</div>`;
+      return;
+    }
+    box.innerHTML = `
+      <div class="label">تعداد اضلاع:</div>
+      <div class="big">${n} ضلعی</div>
+      <div class="shape-svg">${drawPolygon(n)}</div>
+      <div class="steps">
+        n = 360 ÷ (180 − ${angle})<br>
+        n = 360 ÷ ${180 - angle}<br>
+        n = ${n}
+      </div>`;
+  }
+
+  function calcTiling() {
+    const n = parseInt(document.getElementById('sides2').value, 10);
+    const box = document.getElementById('res2');
+    box.classList.add('show');
+    if (isNaN(n) || n < 3) {
+      box.innerHTML = '<span class="error">❌ تعداد اضلاع باید یک عدد صحیح بزرگ‌تر یا مساوی ۳ باشد.</span>';
+      return;
+    }
+    const angle = angleFromSides(n);
+    const q = 360 / angle;
+    const exact = Math.abs(q - Math.round(q)) < 1e-6;
+    const angleText = Number.isInteger(angle) ? angle : angle.toFixed(3);
+
+    if (exact) {
+      const count = Math.round(q);
+      box.innerHTML = `
+        <div class="success">✅ بله! با ${n}ضلعی منتظم می‌توان صفحه را کاشی‌کاری کرد.</div>
+        <div class="big">${count} شکل در هر رأس</div>
+        <div class="label">زاویه داخلی = ${angleText}° ، چون ۳۶۰ ÷ ${angleText} = ${count} (عدد صحیح)</div>
+        <div class="shape-svg">${drawPolygon(n)}</div>
+        <div class="steps">
+          زاویه داخلی = (${n}−2)×180÷${n} = ${angleText}°<br>
+          360 ÷ ${angleText} = ${count}<br>
+          باقی‌مانده = 0 ✓
+        </div>`;
+    } else {
+      box.innerHTML = `
+        <div class="error">❌ خیر، کاشی‌کاری با ${n}ضلعی منتظم ممکن نیست.</div>
+        <div class="label">زاویه داخلی = ${angleText}° ، ۳۶۰ ÷ ${angleText} = ${q.toFixed(3)} (غیر صحیح)</div>
+        <div class="shape-svg">${drawPolygon(n)}</div>
+        <div class="steps">
+          زاویه داخلی = (${n}−2)×180÷${n} = ${angleText}°<br>
+          360 ÷ ${angleText} = ${q.toFixed(3)}<br>
+          باقی‌مانده ≠ 0 ✗
+        </div>`;
+    }
+  }
+
+  function calcInfo() {
+    const n = parseInt(document.getElementById('sides3').value, 10);
+    const box = document.getElementById('res3');
+    box.classList.add('show');
+    if (isNaN(n) || n < 3) {
+      box.innerHTML = '<span class="error">❌ تعداد اضلاع باید یک عدد صحیح بزرگ‌تر یا مساوی ۳ باشد.</span>';
+      return;
+    }
+    const angle = angleFromSides(n);
+    const sum = (n - 2) * 180;
+    const ext = 180 - angle;
+    const angleText = Number.isInteger(angle) ? angle : angle.toFixed(3);
+    const extText = Number.isInteger(ext) ? ext : ext.toFixed(3);
+
+    box.innerHTML = `
+      <div class="label">تعداد اضلاع:</div>
+      <div class="big">${n}</div>
+      <div class="shape-svg">${drawPolygon(n)}</div>
+      <div class="steps">
+        زاویه داخلی = (${n}−2)×180÷${n} = ${angleText}°<br>
+        زاویه خارجی = 180 − ${angleText} = ${extText}°<br>
+        مجموع زوایای داخلی = (${n} − 2) × 180 = ${sum}°<br>
+        مجموع زوایای خارجی = 360° (همیشه)
+      </div>`;
+  }
+</script>
+</body>
+</html>
